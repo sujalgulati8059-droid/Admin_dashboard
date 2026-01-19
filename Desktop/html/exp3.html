@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>NeoGrid Admin Dashboard</title>
+
+<style>
+/* ---------- ROOT VARIABLES ---------- */
+:root {
+  --bg: #0f172a;
+  --panel: rgba(255,255,255,0.08);
+  --text: #f8fafc;
+  --accent: #38bdf8;
+}
+
+/* ---------- THEMES ---------- */
+body[data-theme="ocean"] {
+  --bg: #0b132b;
+  --accent: #3a86ff;
+}
+
+body[data-theme="ember"] {
+  --bg: #1b0f0a;
+  --accent: #ff6b35;
+}
+
+body[data-theme="neon"] {
+  --bg: #020617;
+  --accent: #22ff88;
+}
+
+/* ---------- GLOBAL ---------- */
+* {
+  margin: 0;
+  box-sizing: border-box;
+  font-family: system-ui, sans-serif;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+}
+
+/* ---------- GRID LAYOUT ---------- */
+.dashboard {
+  display: grid;
+  grid-template-columns: 240px 1fr 1fr;
+  grid-template-rows: auto 220px 1fr;
+  grid-template-areas:
+    "sidebar header header"
+    "sidebar analytics activity"
+    "sidebar table table";
+  gap: 1rem;
+  padding: 1rem;
+  height: 100vh;
+}
+
+/* ---------- SIDEBAR ---------- */
+.sidebar {
+  grid-area: sidebar;
+  background: var(--panel);
+  backdrop-filter: blur(12px);
+  border-radius: 16px;
+  padding: 1.2rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.sidebar h2 {
+  color: var(--accent);
+}
+
+.sidebar nav a {
+  display: block;
+  margin: 0.9rem 0;
+  cursor: pointer;
+}
+
+/* ---------- HEADER ---------- */
+.header {
+  grid-area: header;
+  border-radius: 16px;
+  padding: 1.5rem;
+  background: linear-gradient(135deg, var(--accent), transparent);
+}
+
+/* ---------- CARDS ---------- */
+.card {
+  background: var(--panel);
+  backdrop-filter: blur(10px);
+  border-radius: 16px;
+  padding: 1rem;
+  transition: transform 0.3s ease;
+}
+
+.card:hover {
+  transform: translateY(-6px);
+}
+
+.analytics { grid-area: analytics; }
+.activity { grid-area: activity; }
+.table { grid-area: table; }
+
+/* ---------- TABLE ---------- */
+table {
+  width: 100%;
+  margin-top: 1rem;
+  border-collapse: collapse;
+}
+
+th, td {
+  padding: 0.6rem;
+  text-align: left;
+}
+
+th {
+  color: var(--accent);
+}
+
+/* ---------- THEME BUTTONS ---------- */
+.themes {
+  display: flex;
+  justify-content: space-around;
+}
+
+.themes button {
+  background: none;
+  border: 1px solid var(--accent);
+  border-radius: 50%;
+  width: 38px;
+  height: 38px;
+  cursor: pointer;
+  font-size: 18px;
+}
+</style>
+</head>
+
+<body data-theme="ocean">
+
+<div class="dashboard">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <div>
+      <h2>NeoGrid</h2>
+      <nav>
+        <a>Dashboard</a>
+        <a>Users</a>
+        <a>Reports</a>
+        <a>Settings</a>
+      </nav>
+    </div>
+
+    <div class="themes">
+      <button onclick="setTheme('ocean')">🌊</button>
+      <button onclick="setTheme('ember')">🔥</button>
+      <button onclick="setTheme('neon')">🌈</button>
+    </div>
+  </aside>
+
+  <!-- HEADER -->
+  <header class="header">
+    <h1>Admin Overview</h1>
+    <p>Live system performance & activity</p>
+  </header>
+
+  <!-- ANALYTICS -->
+  <section class="card analytics">
+    <h3>Analytics</h3>
+    <p>Traffic Usage: <strong>84%</strong></p>
+    <p>Server Load: <strong>Normal</strong></p>
+  </section>
+
+  <!-- ACTIVITY -->
+  <section class="card activity">
+    <h3>Recent Activity</h3>
+    <p>✔ 12 New Logins</p>
+    <p>✔ 3 Reports Generated</p>
+    <p>✔ 1 Admin Update</p>
+  </section>
+
+  <!-- TABLE -->
+  <section class="card table">
+    <h3>User Summary</h3>
+    <table>
+      <tr>
+        <th>Name</th>
+        <th>Status</th>
+        <th>Role</th>
+      </tr>
+      <tr>
+        <td>Asha</td>
+        <td>Active</td>
+        <td>Admin</td>
+      </tr>
+      <tr>
+        <td>Rahul</td>
+        <td>Idle</td>
+        <td>Editor</td>
+      </tr>
+      <tr>
+        <td>Sneha</td>
+        <td>Active</td>
+        <td>User</td>
+      </tr>
+    </table>
+  </section>
+
+</div>
+
+<script>
+function setTheme(theme) {
+  document.body.setAttribute("data-theme", theme);
+}
+</script>
+
+</body>
+</html>
